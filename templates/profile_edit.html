@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}BlogSphere | Edit Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <a href="{{ url_for('profile.view_profile') }}" class="back-link d-inline-block mb-3">
+                    <i class="bi bi-arrow-left"></i> Back to profile
+                </a>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-gear"></i> Edit Profile</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" action="{{ url_for('profile.edit_profile') }}" novalidate>
+
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label fw-bold">Full Name</label>
+                                <input type="text" class="form-control {{ 'is-invalid' if errors.fullName }}"
+                                       id="fullName" name="fullName" value="{{ user.full_name }}" required>
+                                {% if errors.fullName %}<div class="invalid-feedback">{{ errors.fullName }}</div>{% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="username" class="form-label fw-bold">Username</label>
+                                <input type="text" class="form-control {{ 'is-invalid' if errors.username }}"
+                                       id="username" name="username" value="{{ user.username }}" required>
+                                {% if errors.username %}<div class="invalid-feedback">{{ errors.username }}</div>{% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-bold">Email</label>
+                                <input type="email" class="form-control {{ 'is-invalid' if errors.email }}"
+                                       id="email" name="email" value="{{ user.email }}" required>
+                                {% if errors.email %}<div class="invalid-feedback">{{ errors.email }}</div>{% endif %}
+                            </div>
+
+                            <hr>
+                            <p class="text-muted small">Leave the password fields blank to keep your current password.</p>
+
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label fw-bold">New Password</label>
+                                <input type="password" class="form-control {{ 'is-invalid' if errors.newPassword }}"
+                                       id="newPassword" name="newPassword" placeholder="Minimum 8 characters">
+                                {% if errors.newPassword %}<div class="invalid-feedback">{{ errors.newPassword }}</div>{% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label fw-bold">Confirm New Password</label>
+                                <input type="password" class="form-control {{ 'is-invalid' if errors.confirmPassword }}"
+                                       id="confirmPassword" name="confirmPassword">
+                                {% if errors.confirmPassword %}<div class="invalid-feedback">{{ errors.confirmPassword }}</div>{% endif %}
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Save Changes
+                                </button>
+                                <a href="{{ url_for('profile.view_profile') }}" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

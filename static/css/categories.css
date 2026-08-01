@@ -1,0 +1,32 @@
+/* ====================================================================
+   categories.css
+   Page-specific styling for the categories/browse/search results
+   page: the gradient header banner. Post-card, tag, comment, and
+   empty-state styling live in the shared posts.css.
+   ==================================================================== */
+
+.category-header {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    padding: 2.5rem 0;
+    margin-bottom: 2rem;
+    border-radius: 0 0 24px 24px;
+}
+
+.category-header h2 {
+    font-weight: 700;
+}
+
+.category-header .back-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 1.4rem;
+}
+.category-header .back-link:hover {
+    color: white;
+}
+
+@media (max-width: 560px) {
+    .category-header { padding: 1.75rem 0; }
+}

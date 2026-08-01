@@ -1,0 +1,97 @@
+/* ====================================================================
+   posts.css
+   Shared post-card, tag, comment, and like-button styling used on the
+   categories/search page, the profile page, and the individual post
+   detail page. Consolidated here (instead of copy-pasted per page)
+   since all three pages render the same "post card" concept.
+   ==================================================================== */
+
+.post-card {
+    border-left: 4px solid #2563eb;
+    background: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.post-card .card-body { padding: 1.5rem; }
+
+.tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+}
+
+.edit-btn,
+.delete-btn {
+    transition: transform 0.2s;
+}
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: scale(1.05);
+}
+
+.like-btn.liked {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.empty-state {
+    background: white;
+    border-radius: 16px;
+    border: 1px dashed #d6dce8;
+    padding: 4rem 1rem;
+}
+.empty-state i { color: #dee2e6; }
+.empty-state h5 { color: #6c757d; }
+
+/* --- Individual post detail page --- */
+.post-detail-card { border-radius: 20px; overflow: hidden; }
+.post-detail-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+.post-detail-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+.post-detail-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #1f2937;
+}
+.post-detail-content p { margin-bottom: 1rem; }
+
+/* --- Comments --- */
+.comment-section {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid #e9ecef;
+    scroll-margin-top: 90px;
+}
+.comment-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.comment-item:last-child { border-bottom: none; }
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+    .post-detail-image { max-height: 240px; }
+}

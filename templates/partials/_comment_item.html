@@ -1,0 +1,16 @@
+<div class="comment-item d-flex gap-2 align-items-start" id="comment-{{ comment.id }}">
+    <div class="comment-avatar">{{ comment.author.initials if comment.author else '?' }}</div>
+    <div class="flex-grow-1">
+        <div class="d-flex justify-content-between align-items-start">
+            <small><strong>{{ comment.author.full_name if comment.author else 'Unknown' }}</strong></small>
+            <small class="text-muted" style="font-size:0.7rem;">{{ comment.created_at.strftime('%b %d, %Y %H:%M') if comment.created_at else '' }}</small>
+        </div>
+        <p class="mb-1 small">{{ comment.comment }}</p>
+        {% if current_user and current_user.id == comment.user_id %}
+        <form action="{{ url_for('comments.delete_comment', comment_id=comment.id) }}" method="POST" class="comment-delete-form"
+              onsubmit="return confirm('Delete this comment?');">
+            <button type="submit" class="btn btn-link btn-sm text-danger p-0">Delete</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
